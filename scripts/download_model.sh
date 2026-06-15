@@ -1,0 +1,1 @@
+modelscope download --model Qwen/Qwen3.5-4B --local_dir ./models/Qwen3.5-4B

@@ -1,0 +1,31 @@
+services:
+  jaeger:
+    image: m.daocloud.io/docker.io/jaegertracing/jaeger:latest
+    container_name: jaeger
+    ports:
+      - "16686:16686"   # Jaeger UI
+      - "4317:4317"     # OTLP gRPC
+      - "4318:4318"     # OTLP HTTP
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    restart: unless-stopped
+
+  verl:
+    image: verl-trade:latest
+    container_name: verl-gpu
+    working_dir: /root/trade-agent-mvp
+    volumes:
+      - /data/home/emo/projects/trade-agent-mvp:/root/trade-agent-mvp
+    environment:
+      - SWANLAB_API_KEY=${SWANLAB_API_KEY}
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
+    depends_on:
+      - jaeger
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

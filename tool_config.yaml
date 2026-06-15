@@ -1,0 +1,32 @@
+# 工具注册配置
+#
+# class_name: "<module>.<ClassName>"，verl 用 importlib 加载
+# config.type: "native"（必须，区分 NATIVE vs MCP 工具）
+# config.qlib_data_dir: Qlib 数据路径，各 tool 的 execute() 通过 self.config 读取
+#
+# tool_schema 设为 null，verl BaseTool.__init__ 自动调用
+# 各工具类的 get_openai_tool_schema() 方法（基于 get_json_schema 生成）。
+#
+# TakeActionTool 在 done=True 时计算 T+1~T+3 全组合前瞻收益，
+# 写入 agent_data.extra_fields["backtest_result"]，供 core.compute_score 读取。
+
+tools:
+  - class_name: trading_tools.GetPriceDataTool
+    config:
+      type: native
+      qlib_data_dir: data/qlib_data/cn_data
+
+  - class_name: trading_tools.GetMacroIndicatorsTool
+    config:
+      type: native
+      qlib_data_dir: data/qlib_data/cn_data
+
+  - class_name: trading_tools.ComputeAlphaFactorTool
+    config:
+      type: native
+      qlib_data_dir: data/qlib_data/cn_data
+
+  - class_name: trading_tools.TakeActionTool
+    config:
+      type: native
+      qlib_data_dir: data/qlib_data/cn_data

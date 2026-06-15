@@ -1,0 +1,2 @@
+- name: trader_agent
+  _target_: trader_agent_loop.TraderAgentLoop
